@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Responsivité Mobile - Julia Center</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/mobile-responsive.css" rel="stylesheet">
+    <style>
+        .test-section {
+            margin: 2rem 0;
+            padding: 1rem;
+            border: 2px solid #e3f2fd;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .device-info {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <div class="device-info" id="deviceInfo">
+        Largeur: <span id="width"></span>px | Hauteur: <span id="height"></span>px
+    </div>
+    
+    <div class="container-fluid">
+        <h1 class="text-center my-4">Test de Responsivité Mobile</h1>
+        <p class="text-center text-muted">Phase 14G: Vérification de l'affichage mobile</p>
+        
+        <!-- Navigation Test -->
+        <div class="test-section">
+            <h3>Navigation Mobile</h3>
+            <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+                <div class="container">
+                    <a class="navbar-brand" href="#">Julia Center</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item"><a class="nav-link" href="#">Accueil</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Matières</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Sessions</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Button Test -->
+        <div class="test-section">
+            <h3>Boutons et Formulaires</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="btn-group-vertical w-100" role="group">
+                        <button class="btn btn-primary">Bouton Principal</button>
+                        <button class="btn btn-secondary">Bouton Secondaire</button>
+                        <button class="btn btn-success">Bouton de Succès</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="testInput" placeholder="Test">
+                        <label for="testInput">Champ de test</label>
+                    </div>
+                    <select class="form-select">
+                        <option>Option 1</option>
+                        <option>Option 2</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Test -->
+        <div class="test-section">
+            <h3>Cartes et Contenu</h3>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Carte de Test</h5>
+                            <p class="card-text">Contenu de la carte qui doit être lisible sur mobile.</p>
+                            <button class="btn btn-outline-primary">Action</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Deuxième Carte</h5>
+                            <p class="card-text">Autre contenu pour tester la responsivité.</p>
+                            <button class="btn btn-primary">Action</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Troisième Carte</h5>
+                            <p class="card-text">Contenu supplémentaire.</p>
+                            <button class="btn btn-success">Action</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Test -->
+        <div class="test-section">
+            <h3>Tableau Responsive</h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Statut</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Nom">Jean Dupont</td>
+                            <td data-label="Email">jean@example.com</td>
+                            <td data-label="Statut"><span class="badge bg-success">Actif</span></td>
+                            <td data-label="Date">01/01/2024</td>
+                            <td data-label="Actions">
+                                <button class="btn btn-sm btn-primary">Voir</button>
+                                <button class="btn btn-sm btn-secondary">Modifier</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="Nom">Marie Martin</td>
+                            <td data-label="Email">marie@example.com</td>
+                            <td data-label="Statut"><span class="badge bg-warning">En attente</span></td>
+                            <td data-label="Date">02/01/2024</td>
+                            <td data-label="Actions">
+                                <button class="btn btn-sm btn-primary">Voir</button>
+                                <button class="btn btn-sm btn-secondary">Modifier</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Alert Test -->
+        <div class="test-section">
+            <h3>Messages et Alertes</h3>
+            <div class="alert alert-success" role="alert">
+                <i class="fas fa-check-circle me-2"></i>
+                <strong>Succès!</strong> Ceci est un message de succès.
+            </div>
+            <div class="alert alert-warning" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>Attention!</strong> Ceci est un message d'avertissement.
+            </div>
+            <div class="alert alert-danger" role="alert">
+                <i class="fas fa-times-circle me-2"></i>
+                <strong>Erreur!</strong> Ceci est un message d'erreur.
+            </div>
+        </div>
+
+        <!-- Modal Test -->
+        <div class="test-section">
+            <h3>Modal Mobile</h3>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#testModal">
+                Ouvrir Modal de Test
+            </button>
+        </div>
+    </div>
+
+    <!-- Test Modal -->
+    <div class="modal fade" id="testModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modal de Test</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Ce modal doit s'afficher correctement sur mobile avec une largeur appropriée.</p>
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="modalInput" placeholder="Test">
+                        <label for="modalInput">Champ dans le modal</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-primary">Sauvegarder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Display device dimensions
+        function updateDeviceInfo() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            document.getElementById('width').textContent = width;
+            document.getElementById('height').textContent = height;
+            
+            // Add breakpoint indicator
+            const deviceInfo = document.getElementById('deviceInfo');
+            let breakpoint = '';
+            if (width < 576) breakpoint = ' (XS)';
+            else if (width < 768) breakpoint = ' (SM)';
+            else if (width < 992) breakpoint = ' (MD)';
+            else if (width < 1200) breakpoint = ' (LG)';
+            else breakpoint = ' (XL)';
+            
+            deviceInfo.innerHTML = `Largeur: <span id="width">${width}</span>px | Hauteur: <span id="height">${height}</span>px${breakpoint}`;
+        }
+        
+        updateDeviceInfo();
+        window.addEventListener('resize', updateDeviceInfo);
+        
+        // Test responsive behavior
+        console.log('Test de responsivité mobile - Julia Center');
+        console.log('Largeur actuelle:', window.innerWidth + 'px');
+        console.log('CSS mobile responsive chargé avec succès');
+    </script>
+</body>
+</html>

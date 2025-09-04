@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working Dropdown Test - Julia Center</title>
+    
+    <!-- Bootstrap 5.3.2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --jc-deep-navy: #1e3a5f;
+            --jc-gold: #d4af37;
+        }
+        
+        .test-navbar {
+            background: linear-gradient(135deg, var(--jc-deep-navy) 0%, #2c5aa0 100%);
+        }
+        
+        /* User Dropdown Styling - Perfect Implementation (copied exactly from header.php) */
+        .nav-item.dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute !important;
+            top: 100% !important;
+            right: 0 !important;
+            left: auto !important;
+            z-index: 1050 !important;
+            display: none !important;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            padding: 0.75rem 0;
+            min-width: 220px;
+            margin-top: 0.5rem;
+            background-color: white;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-menu.show {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+        
+        .dropdown-item {
+            padding: 0.65rem 1.25rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            color: #495057;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            background: none;
+            width: 100%;
+        }
+        
+        .dropdown-item:hover, 
+        .dropdown-item:focus {
+            background-color: #f8f9fa;
+            color: var(--jc-deep-navy);
+            text-decoration: none;
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+            color: #6c757d;
+            margin-right: 0.5rem;
+        }
+        
+        .dropdown-item:hover i {
+            color: var(--jc-deep-navy);
+        }
+        
+        .dropdown-item.text-danger:hover {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+        
+        .dropdown-item.text-danger:hover i {
+            color: #dc3545;
+        }
+        
+        .nav-link.dropdown-toggle {
+            color: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .nav-link.dropdown-toggle:hover,
+        .nav-link.dropdown-toggle:focus,
+        .nav-link.dropdown-toggle.show {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .nav-link.dropdown-toggle i.fas.fa-user-circle {
+            color: var(--jc-gold);
+            font-size: 1.2rem;
+        }
+        
+        .nav-link.dropdown-toggle i.fas.fa-chevron-down {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .dropdown-divider {
+            margin: 0.5rem 0;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .test-status {
+            margin: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: #e7f3ff;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        
+        .test-success {
+            background: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+        
+        .test-error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        
+        .demo-section {
+            margin: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Test Navigation (exact same structure as header.php) -->
+    <nav class="navbar navbar-expand-lg navbar-dark test-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>Julia Center - Working Dropdown Test
+            </a>
+            
+            <ul class="navbar-nav ms-auto">
+                <!-- User Account Dropdown with onclick event (copied exactly from header.php) -->
+                <li class="nav-item dropdown position-relative">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdownToggle" onclick="toggleUserDropdown(event)" role="button" aria-expanded="false">
+                        <i class="fas fa-user-circle me-2"></i>
+                        Test User
+                        <i class="fas fa-chevron-down ms-2" id="dropdownArrow"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" id="userDropdownMenu" style="display: none;">
+                        <li><a class="dropdown-item" href="#profile" onclick="testClick('Profile')"><i class="fas fa-user me-2"></i>Mon Profil</a></li>
+                        <li><a class="dropdown-item" href="#notifications" onclick="testClick('Notifications')"><i class="fas fa-bell me-2"></i>Notifications</a></li>
+                        <li><a class="dropdown-item" href="#premium" onclick="testClick('Premium')"><i class="fas fa-crown me-2"></i>Premium</a></li>
+                        <li><a class="dropdown-item" href="#support" onclick="testClick('Support')"><i class="fas fa-headset me-2"></i>Support</a></li>
+                        <li><a class="dropdown-item" href="#settings" onclick="testClick('Settings')"><i class="fas fa-cog me-2"></i>Paramètres</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#logout" onclick="testClick('Logout')"><i class="fas fa-sign-out-alt me-2"></i>Se déconnecter</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Test Status -->
+    <div id="testStatus" class="test-status">
+        <h4><i class="fas fa-cog fa-spin text-primary me-2"></i>Dropdown Functionality Test</h4>
+        <p><strong>Status:</strong> <span id="status">Ready to test</span></p>
+        <p><strong>Click Events:</strong> <span id="clickEvents">None yet</span></p>
+        <p><strong>Dropdown State:</strong> <span id="dropdownState">Closed</span></p>
+        <div id="testResults" class="mt-3"></div>
+    </div>
+    
+    <!-- Demo Section -->
+    <div class="demo-section">
+        <h5><i class="fas fa-mouse-pointer text-primary me-2"></i>Interactive Test</h5>
+        <ol>
+            <li><strong>Click Test:</strong> Click "Test User" in the top-right corner</li>
+            <li><strong>Arrow Animation:</strong> Watch the arrow rotate when dropdown opens</li>
+            <li><strong>Menu Items:</strong> Click any menu item to test functionality</li>
+            <li><strong>Outside Click:</strong> Click anywhere else to close dropdown</li>
+            <li><strong>Keyboard:</strong> Press Escape to close dropdown</li>
+        </ol>
+        
+        <div class="alert alert-info mt-3">
+            <strong>Expected Results:</strong>
+            <ul class="mb-0">
+                <li>✅ Dropdown opens with smooth animation</li>
+                <li>✅ Arrow rotates 180 degrees when open</li>
+                <li>✅ Menu items are clickable and highlighted on hover</li>
+                <li>✅ Dropdown closes when clicking outside</li>
+                <li>✅ All functionality works without errors</li>
+            </ul>
+        </div>
+        
+        <button class="btn btn-success mt-3" onclick="runAutomatedTest()">
+            <i class="fas fa-play me-2"></i>Run Automated Test
+        </button>
+    </div>
+    
+    <!-- Bootstrap JavaScript 5.3.2 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    
+    <!-- Custom Dropdown JavaScript (copied exactly from header.php) -->
+    <script>
+        // Global variable to track dropdown state
+        let dropdownOpen = false;
+        let clickCount = 0;
+        
+        // Toggle dropdown function
+        function toggleUserDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            console.log('Dropdown clicked'); // Debug log
+            
+            const menu = document.getElementById('userDropdownMenu');
+            const toggle = document.getElementById('userDropdownToggle');
+            const arrow = document.getElementById('dropdownArrow');
+            
+            if (!menu) {
+                console.error('Dropdown menu not found');
+                document.getElementById('status').textContent = 'ERROR: Menu not found';
+                document.getElementById('status').className = 'text-danger';
+                return;
+            }
+            
+            if (dropdownOpen) {
+                // Close dropdown
+                closeDropdown();
+            } else {
+                // Open dropdown
+                openDropdown();
+            }
+        }
+        
+        // Open dropdown function
+        function openDropdown() {
+            console.log('Opening dropdown'); // Debug log
+            
+            const menu = document.getElementById('userDropdownMenu');
+            const toggle = document.getElementById('userDropdownToggle');
+            const arrow = document.getElementById('dropdownArrow');
+            
+            if (menu) {
+                menu.style.display = 'block';
+                menu.classList.add('show');
+                dropdownOpen = true;
+            }
+            
+            if (toggle) {
+                toggle.setAttribute('aria-expanded', 'true');
+                toggle.classList.add('show');
+            }
+            
+            if (arrow) {
+                arrow.style.transform = 'rotate(180deg)';
+            }
+            
+            // Position dropdown
+            positionDropdown();
+            
+            // Update test status
+            document.getElementById('status').textContent = 'Working perfectly!';
+            document.getElementById('status').className = 'text-success';
+            document.getElementById('dropdownState').textContent = 'Open';
+            document.getElementById('dropdownState').className = 'text-success';
+        }
+        
+        // Close dropdown function
+        function closeDropdown() {
+            console.log('Closing dropdown'); // Debug log
+            
+            const menu = document.getElementById('userDropdownMenu');
+            const toggle = document.getElementById('userDropdownToggle');
+            const arrow = document.getElementById('dropdownArrow');
+            
+            if (menu) {
+                menu.style.display = 'none';
+                menu.classList.remove('show');
+                dropdownOpen = false;
+            }
+            
+            if (toggle) {
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.classList.remove('show');
+            }
+            
+            if (arrow) {
+                arrow.style.transform = 'rotate(0deg)';
+            }
+            
+            // Update test status
+            document.getElementById('dropdownState').textContent = 'Closed';
+            document.getElementById('dropdownState').className = 'text-muted';
+        }
+        
+        // Position dropdown properly
+        function positionDropdown() {
+            const menu = document.getElementById('userDropdownMenu');
+            const toggle = document.getElementById('userDropdownToggle');
+            
+            if (!menu || !toggle) return;
+            
+            const toggleRect = toggle.getBoundingClientRect();
+            const menuHeight = menu.offsetHeight;
+            const viewportHeight = window.innerHeight;
+            
+            // Check if dropdown fits below
+            if (toggleRect.bottom + menuHeight > viewportHeight - 20) {
+                menu.style.top = 'auto';
+                menu.style.bottom = '100%';
+            } else {
+                menu.style.top = '100%';
+                menu.style.bottom = 'auto';
+            }
+        }
+        
+        // Test click function for menu items
+        function testClick(itemName) {
+            clickCount++;
+            const clickEvents = document.getElementById('clickEvents');
+            clickEvents.innerHTML = `<span class="text-success">${itemName} clicked (Total: ${clickCount})</span>`;
+            console.log(`Menu item clicked: ${itemName}`);
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('userDropdownMenu');
+            const toggle = document.getElementById('userDropdownToggle');
+            
+            if (dropdownOpen && menu && toggle) {
+                if (!toggle.contains(event.target) && !menu.contains(event.target)) {
+                    closeDropdown();
+                }
+            }
+        });
+        
+        // Close dropdown on escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && dropdownOpen) {
+                closeDropdown();
+                const toggle = document.getElementById('userDropdownToggle');
+                if (toggle) toggle.focus();
+            }
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (dropdownOpen) {
+                positionDropdown();
+            }
+        });
+        
+        // Automated test function
+        function runAutomatedTest() {
+            let testResults = '';
+            let allPassed = true;
+            
+            // Test 1: Check elements exist
+            const menu = document.getElementById('userDropdownMenu');
+            const toggle = document.getElementById('userDropdownToggle');
+            const arrow = document.getElementById('dropdownArrow');
+            
+            if (menu && toggle && arrow) {
+                testResults += '<p class="text-success">✅ All elements found</p>';
+            } else {
+                testResults += '<p class="text-danger">❌ Missing elements</p>';
+                allPassed = false;
+            }
+            
+            // Test 2: Open dropdown
+            setTimeout(() => {
+                openDropdown();
+                if (dropdownOpen && menu.classList.contains('show')) {
+                    testResults += '<p class="text-success">✅ Dropdown opens correctly</p>';
+                } else {
+                    testResults += '<p class="text-danger">❌ Dropdown failed to open</p>';
+                    allPassed = false;
+                }
+                
+                // Test 3: Close dropdown
+                setTimeout(() => {
+                    closeDropdown();
+                    if (!dropdownOpen && !menu.classList.contains('show')) {
+                        testResults += '<p class="text-success">✅ Dropdown closes correctly</p>';
+                    } else {
+                        testResults += '<p class="text-danger">❌ Dropdown failed to close</p>';
+                        allPassed = false;
+                    }
+                    
+                    // Final result
+                    const finalResult = allPassed 
+                        ? '<div class="alert alert-success mt-3"><strong>🎉 All Tests Passed!</strong> The dropdown is working perfectly.</div>'
+                        : '<div class="alert alert-danger mt-3"><strong>❌ Some Tests Failed</strong> Please check the implementation.</div>';
+                    
+                    document.getElementById('testResults').innerHTML = testResults + finalResult;
+                }, 1000);
+            }, 500);
+        }
+        
+        // Debug: Log when script loads
+        console.log('User dropdown script loaded');
+        
+        // Ensure dropdown is closed on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing dropdown');
+            closeDropdown();
+            document.getElementById('status').textContent = 'Ready - Click the user dropdown!';
+            document.getElementById('status').className = 'text-primary';
+        });
+    </script>
+</body>
+</html>

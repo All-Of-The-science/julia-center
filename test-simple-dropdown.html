@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Dropdown Test - Julia Center</title>
+    
+    <!-- Bootstrap 5.3.2 CSS (exact same version as header.php) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --jc-deep-navy: #1e3a5f;
+            --jc-gold: #d4af37;
+        }
+        
+        .test-navbar {
+            background: linear-gradient(135deg, var(--jc-deep-navy) 0%, #2c5aa0 100%);
+        }
+        
+        /* User Dropdown Styling - Clean & Professional (copied from header.php) */
+        .dropdown-menu {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            padding: 0.75rem 0;
+            min-width: 220px;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown-item {
+            padding: 0.65rem 1.25rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            color: #495057;
+            font-weight: 500;
+        }
+        
+        .dropdown-item:hover, 
+        .dropdown-item:focus {
+            background-color: #f8f9fa;
+            color: var(--jc-deep-navy);
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+            color: #6c757d;
+        }
+        
+        .dropdown-item:hover i {
+            color: var(--jc-deep-navy);
+        }
+        
+        .dropdown-item.text-danger:hover {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+        
+        .nav-link.dropdown-toggle {
+            color: rgba(255, 255, 255, 0.9);
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link.dropdown-toggle:hover,
+        .nav-link.dropdown-toggle:focus {
+            color: white;
+        }
+        
+        .nav-link.dropdown-toggle i.fas.fa-user-circle {
+            color: var(--jc-gold);
+            font-size: 1.2rem;
+        }
+        
+        .test-results {
+            margin: 2rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background: #e7f3ff;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        
+        .test-instructions {
+            margin: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Test Navigation (exact same structure as header.php) -->
+    <nav class="navbar navbar-expand-lg navbar-dark test-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>Julia Center - Dropdown Test
+            </a>
+            
+            <ul class="navbar-nav ms-auto">
+                <!-- User Account Dropdown - Standard Bootstrap Pattern (copied exactly from header.php) -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-user-circle me-2"></i>
+                        Test User
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="#profile"><i class="fas fa-user me-2"></i>Mon Profil</a></li>
+                        <li><a class="dropdown-item" href="#notifications"><i class="fas fa-bell me-2"></i>Notifications</a></li>
+                        <li><a class="dropdown-item" href="#premium"><i class="fas fa-crown me-2"></i>Premium</a></li>
+                        <li><a class="dropdown-item" href="#support"><i class="fas fa-headset me-2"></i>Support</a></li>
+                        <li><a class="dropdown-item" href="#settings"><i class="fas fa-cog me-2"></i>Paramètres</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#logout"><i class="fas fa-sign-out-alt me-2"></i>Se déconnecter</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Test Results -->
+    <div class="test-results">
+        <h4><i class="fas fa-check-circle text-success me-2"></i>Dropdown Implementation Test</h4>
+        <p><strong>Status:</strong> <span id="testStatus">Testing...</span></p>
+        <p><strong>Bootstrap Version:</strong> <span id="bootstrapVersion">Checking...</span></p>
+        <p><strong>Dropdown Element:</strong> <span id="dropdownElement">Checking...</span></p>
+        <p><strong>Click Functionality:</strong> <span id="clickTest">Not tested</span></p>
+    </div>
+    
+    <!-- Test Instructions -->
+    <div class="test-instructions">
+        <h5><i class="fas fa-clipboard-list text-primary me-2"></i>Test Instructions</h5>
+        <ol>
+            <li><strong>Visual Test:</strong> Look at the user dropdown in the top-right corner</li>
+            <li><strong>Click Test:</strong> Click on "Test User" - dropdown should open smoothly</li>
+            <li><strong>Menu Items:</strong> All items should be visible with icons</li>
+            <li><strong>Hover Effect:</strong> Items should highlight when hovering</li>
+            <li><strong>Outside Click:</strong> Click anywhere else to close dropdown</li>
+            <li><strong>Styling:</strong> Should have rounded corners and shadow</li>
+        </ol>
+        <div class="alert alert-success mt-3">
+            <strong>Expected Result:</strong> Clean, professional dropdown that opens/closes smoothly with Bootstrap default behavior.
+        </div>
+    </div>
+    
+    <!-- Bootstrap JavaScript 5.3.2 (exact same version as header.php) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    
+    <!-- Simple Test JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Test Bootstrap availability
+            const bootstrapVersion = typeof bootstrap !== 'undefined' ? '5.3.2 Loaded' : 'NOT LOADED';
+            document.getElementById('bootstrapVersion').textContent = bootstrapVersion;
+            document.getElementById('bootstrapVersion').className = bootstrapVersion.includes('Loaded') ? 'text-success' : 'text-danger';
+            
+            // Test dropdown element
+            const dropdownElement = document.getElementById('userDropdown');
+            const elementStatus = dropdownElement ? 'Found' : 'NOT FOUND';
+            document.getElementById('dropdownElement').textContent = elementStatus;
+            document.getElementById('dropdownElement').className = dropdownElement ? 'text-success' : 'text-danger';
+            
+            // Test click functionality
+            if (dropdownElement) {
+                dropdownElement.addEventListener('click', function() {
+                    setTimeout(function() {
+                        const menu = document.querySelector('.dropdown-menu');
+                        const isOpen = menu && menu.classList.contains('show');
+                        document.getElementById('clickTest').textContent = isOpen ? 'WORKING' : 'FAILED';
+                        document.getElementById('clickTest').className = isOpen ? 'text-success' : 'text-danger';
+                    }, 100);
+                });
+            }
+            
+            // Overall status
+            setTimeout(function() {
+                const allGood = bootstrapVersion.includes('Loaded') && dropdownElement;
+                document.getElementById('testStatus').textContent = allGood ? 'READY TO TEST' : 'SETUP ISSUES';
+                document.getElementById('testStatus').className = allGood ? 'text-success' : 'text-danger';
+            }, 500);
+        });
+    </script>
+</body>
+</html>

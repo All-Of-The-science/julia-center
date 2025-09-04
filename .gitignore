@@ -1,0 +1,18 @@
+# PHP
+*.log
+*.tmp
+
+# Database
+config.php
+
+# Uploads
+uploads/*
+!uploads/.gitkeep
+
+# IDE files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,355 @@
+<?php
+/**
+ * Notification Functions - Enhanced for Manager Payment Alerts
+ * Comprehensive notification system with real-time features
+ */
+
+/**
+ * Get unread notifications count for a user
+ */
+function getUnreadNotificationsCount($user_id = null) {
+    if ($user_id === null) {
+        $user_id = getUserId();
+    }
+    
+    if (!$user_id) {
+        return 0;
+    }
+    
+    $db = getDBConnection();
+    if ($db === null) {
+        return 0;
+    }
+    
+    try {
+        $stmt = $db->prepare("
+            SELECT COUNT(*) 
+            FROM notifications 
+            WHERE user_id = ? AND is_read = 0
+        ");
+        $stmt->execute([$user_id]);
+        return (int)$stmt->fetchColumn();
+    } catch (PDOException $e) {
+        if (isDevelopment()) {
+            error_log("Error getting unread notifications count: " . $e->getMessage());
+        }
+        return 0;
+    }
+}
+
+/**
+ * Get recent notifications for a user
+ */
+function getNotifications($user_id = null, $limit = 20, $unread_only = false) {
+    if ($user_id === null) {
+        $user_id = getUserId();
+    }
+    
+    if (!$user_id) {
+        return [];
+    }
+    
+    $db = getDBConnection();
+    if ($db === null) {
+        return [];
+    }
+    
+    try {
+        $where_clause = "WHERE user_id = ?";
+        $params = [$user_id];
+        
+        if ($unread_only) {
+            $where_clause .= " AND is_read = 0";
+        }
+        
+        $stmt = $db->prepare("
+            SELECT * 
+            FROM notifications 
+            {$where_clause}
+            ORDER BY created_at DESC 
+            LIMIT ?
+        ");
+        $params[] = $limit;
+        $stmt->execute($params);
+        
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        if (isDevelopment()) {
+            error_log("Error getting notifications: " . $e->getMessage());
+        }
+        return [];
+    }
+}
+
+/**
+ * Mark notification as read
+ */
+function markNotificationAsRead($notification_id, $user_id = null) {
+    if ($user_id === null) {
+        $user_id = getUserId();
+    }
+    
+    if (!$user_id) {
+        return false;
+    }
+    
+    $db = getDBConnection();
+    if ($db === null) {
+        return false;
+    }
+    
+    try {
+        $stmt = $db->prepare("
+            UPDATE notifications 
+            SET is_read = 1 
+            WHERE id = ? AND user_id = ?
+        ");
+        return $stmt->execute([$notification_id, $user_id]);
+    } catch (PDOException $e) {
+        if (isDevelopment()) {
+            error_log("Error marking notification as read: " . $e->getMessage());
+        }
+        return false;
+    }
+}
+
+/**
+ * Mark all notifications as read for a user
+ */
+function markAllNotificationsAsRead($user_id = null) {
+    if ($user_id === null) {
+        $user_id = getUserId();
+    }
+    
+    if (!$user_id) {
+        return false;
+    }
+    
+    $db = getDBConnection();
+    if ($db === null) {
+        return false;
+    }
+    
+    try {
+        $stmt = $db->prepare("
+            UPDATE notifications 
+            SET is_read = 1 
+            WHERE user_id = ? AND is_read = 0
+        ");
+        return $stmt->execute([$user_id]);
+    } catch (PDOException $e) {
+        if (isDevelopment()) {
+            error_log("Error marking all notifications as read: " . $e->getMessage());
+        }
+        return false;
+    }
+}
+
+/**
+ * Create notification for new payment request (notify all managers)
+ */
+function notifyManagersOfNewPaymentRequest($payment_request_id, $user_id, $username, $amount) {
+    $db = getDBConnection();
+    if ($db === null) {
+        return false;
+    }
+    
+    try {
+        // Get all managers/admins
+        $stmt = $db->prepare("
+            SELECT id, username 
+            FROM users 
+            WHERE role IN ('manager', 'admin')
+        ");
+        $stmt->execute();
+        $managers = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        
+        if (empty($managers)) {
+            return false;
+        }
+        
+        $title = "Nouvelle demande de paiement 💰";
+        $message = "Une nouvelle demande de paiement premium a été soumise par {$username} pour un montant de {$amount} TND. Cliquez pour traiter la demande.";
+        
+        foreach ($managers as $manager) {
+            $stmt = $db->prepare("
+                INSERT INTO notifications (user_id, type, title, message, related_id, created_at) 
+                VALUES (?, 'payment_request', ?, ?, ?, NOW())
+            ");
+            $stmt->execute([
+                $manager['id'], 
+                $title, 
+                $message, 
+                $payment_request_id
+            ]);
+        }
+        
+        if (isDevelopment()) {
+            error_log("Notified " . count($managers) . " managers of new payment request #{$payment_request_id}");
+        }
+        
+        return true;
+        
+    } catch (PDOException $e) {
+        if (isDevelopment()) {
+            error_log("Error notifying managers of new payment request: " . $e->getMessage());
+        }
+        return false;
+    }
+}
+
+/**
+ * Get pending payments count for managers
+ */
+function getPendingPaymentsCount() {
+    $user_role = getUserRole();
+    if (!in_array($user_role, ['manager', 'admin'])) {
+        return 0;
+    }
+    
+    $db = getDBConnection();
+    if ($db === null) {
+        return 0;
+    }
+    
+    try {
+        $stmt = $db->query("
+            SELECT COUNT(*) 
+            FROM payment_requests 
+            WHERE status = 'pending'
+        ");
+        return (int)$stmt->fetchColumn();
+    } catch (PDOException $e) {
+        if (isDevelopment()) {
+            error_log("Error getting pending payments count: " . $e->getMessage());
+        }
+        return 0;
+    }
+}
+
+/**
+ * Get payment request notifications count for managers
+ */
+function getPaymentNotificationsCount($user_id = null) {
+    if ($user_id === null) {
+        $user_id = getUserId();
+    }
+    
+    $user_role = getUserRole();
+    if (!in_array($user_role, ['manager', 'admin'])) {
+        return 0;
+    }
+    
+    $db = getDBConnection();
+    if ($db === null) {
+        return 0;
+    }
+    
+    try {
+        $stmt = $db->prepare("
+            SELECT COUNT(*) 
+            FROM notifications 
+            WHERE user_id = ? AND type = 'payment_request' AND is_read = 0
+        ");
+        $stmt->execute([$user_id]);
+        return (int)$stmt->fetchColumn();
+    } catch (PDOException $e) {
+        if (isDevelopment()) {
+            error_log("Error getting payment notifications count: " . $e->getMessage());
+        }
+        return 0;
+    }
+}
+
+/**
+ * Format notification time ago
+ */
+function timeAgo($datetime) {
+    $time = time() - strtotime($datetime);
+    
+    if ($time < 60) {
+        return 'À l\'instant';
+    } elseif ($time < 3600) {
+        $minutes = floor($time / 60);
+        return $minutes . 'm';
+    } elseif ($time < 86400) {
+        $hours = floor($time / 3600);
+        return $hours . 'h';
+    } elseif ($time < 604800) {
+        $days = floor($time / 86400);
+        return $days . 'j';
+    } else {
+        return date('d/m/Y', strtotime($datetime));
+    }
+}
+
+/**
+ * Get notification icon based on type
+ */
+function getNotificationIcon($type) {
+    $icons = [
+        'payment_request' => 'fas fa-credit-card text-warning',
+        'success' => 'fas fa-check-circle text-success',
+        'warning' => 'fas fa-exclamation-triangle text-warning',
+        'error' => 'fas fa-times-circle text-danger',
+        'info' => 'fas fa-info-circle text-info',
+        'payment_approved' => 'fas fa-check-circle text-success',
+        'payment_rejected' => 'fas fa-times-circle text-danger',
+        'premium_expired' => 'fas fa-crown text-warning',
+        'general' => 'fas fa-bell text-primary'
+    ];
+    
+    return $icons[$type] ?? 'fas fa-bell text-secondary';
+}
+
+/**
+ * Get notification color class based on type
+ */
+function getNotificationColorClass($type, $is_read = false) {
+    if ($is_read) {
+        return 'text-muted';
+    }
+    
+    $colors = [
+        'payment_request' => 'text-warning fw-bold',
+        'success' => 'text-success fw-bold',
+        'warning' => 'text-warning fw-bold',
+        'error' => 'text-danger fw-bold',
+        'info' => 'text-info fw-bold',
+        'payment_approved' => 'text-success fw-bold',
+        'payment_rejected' => 'text-danger fw-bold',
+        'premium_expired' => 'text-warning fw-bold'
+    ];
+    
+    return $colors[$type] ?? 'text-dark fw-bold';
+}
+
+/**
+ * Delete old notifications (cleanup function)
+ */
+function cleanupOldNotifications($days = 30) {
+    $db = getDBConnection();
+    if ($db === null) {
+        return false;
+    }
+    
+    try {
+        $stmt = $db->prepare("
+            DELETE FROM notifications 
+            WHERE created_at < DATE_SUB(NOW(), INTERVAL ? DAY)
+        ");
+        $result = $stmt->execute([$days]);
+        
+        if ($result && isDevelopment()) {
+            error_log("Cleaned up notifications older than {$days} days");
+        }
+        
+        return $result;
+    } catch (PDOException $e) {
+        if (isDevelopment()) {
+            error_log("Error cleaning up old notifications: " . $e->getMessage());
+        }
+        return false;
+    }
+}
+?>

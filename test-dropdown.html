@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown Test - Julia Center</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --jc-deep-navy: #1e3a5f;
+            --jc-gold: #d4af37;
+        }
+        
+        .test-navbar {
+            background: linear-gradient(135deg, var(--jc-deep-navy) 0%, #2c5aa0 100%);
+        }
+        
+        /* Bulletproof User Dropdown Styles */
+        .user-dropdown-container {
+            position: relative;
+        }
+        
+        .user-dropdown-btn {
+            background: none !important;
+            border: none !important;
+            color: rgba(255, 255, 255, 0.9) !important;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .user-dropdown-btn:hover,
+        .user-dropdown-btn:focus,
+        .user-dropdown-btn.show {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            box-shadow: none;
+            border: none !important;
+        }
+        
+        .user-dropdown-btn:active {
+            background-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        .user-icon {
+            font-size: 1.5rem;
+            color: var(--jc-gold);
+        }
+        
+        .user-info .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+        
+        .user-info .user-status {
+            font-size: 0.75rem;
+            line-height: 1;
+            margin-top: 2px;
+        }
+        
+        .dropdown-arrow {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .user-dropdown-btn.show .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .user-dropdown-menu {
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 0;
+            margin-top: 0.5rem;
+            min-width: 240px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .user-dropdown-item {
+            padding: 0.75rem 1.25rem !important;
+            display: flex !important;
+            align-items: center;
+            color: #495057 !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .user-dropdown-item:hover,
+        .user-dropdown-item:focus {
+            background-color: #f8f9fa !important;
+            color: var(--jc-deep-navy) !important;
+            transform: translateX(3px);
+        }
+        
+        .user-dropdown-item.active {
+            background-color: rgba(212, 175, 55, 0.1) !important;
+            color: var(--jc-gold) !important;
+        }
+        
+        .user-dropdown-item.active .item-icon {
+            color: var(--jc-gold) !important;
+        }
+        
+        .user-dropdown-item.logout-item:hover {
+            background-color: rgba(220, 53, 69, 0.1) !important;
+            color: #dc3545 !important;
+        }
+        
+        .user-dropdown-item .item-icon {
+            width: 20px;
+            text-align: center;
+            color: #6c757d;
+            transition: color 0.3s ease;
+        }
+        
+        .user-dropdown-item:hover .item-icon {
+            color: var(--jc-deep-navy);
+        }
+        
+        .user-dropdown-item .item-text {
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-divider {
+            margin: 0.5rem 1rem !important;
+            border-color: rgba(0, 0, 0, 0.08) !important;
+        }
+        
+        .test-status {
+            margin: 2rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+        
+        .test-success {
+            background: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+        
+        .test-error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <!-- Test Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark test-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>Julia Center - Dropdown Test
+            </a>
+            
+            <ul class="navbar-nav ms-auto">
+                <!-- Bulletproof User Dropdown Menu - Test Version -->
+                <li class="nav-item dropdown user-dropdown-container">
+                    <button class="btn nav-link dropdown-toggle user-dropdown-btn d-flex align-items-center" 
+                            type="button" 
+                            id="userDropdownBtn" 
+                            data-bs-toggle="dropdown" 
+                            data-bs-auto-close="true"
+                            aria-expanded="false"
+                            aria-haspopup="true">
+                        <i class="fa-solid fa-user-circle me-2 user-icon"></i>
+                        <div class="d-flex flex-column align-items-start user-info">
+                            <span class="user-name">Test User</span>
+                            <small class="user-status text-warning">Premium Actif</small>
+                        </div>
+                        <i class="fa-solid fa-chevron-down ms-2 dropdown-arrow"></i>
+                    </button>
+                    
+                    <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu shadow-lg" 
+                        aria-labelledby="userDropdownBtn">
+                        <li>
+                            <a class="dropdown-item user-dropdown-item active" href="#profile">
+                                <i class="fa-solid fa-user me-3 item-icon"></i>
+                                <span class="item-text">Mon Profil</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item user-dropdown-item" href="#notifications">
+                                <i class="fa-solid fa-bell me-3 item-icon"></i>
+                                <span class="item-text">Notifications</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item user-dropdown-item" href="#premium">
+                                <i class="fa-solid fa-crown me-3 item-icon text-warning"></i>
+                                <span class="item-text">Premium</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item user-dropdown-item" href="#support">
+                                <i class="fa-solid fa-headset me-3 item-icon"></i>
+                                <span class="item-text">Support</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item user-dropdown-item" href="#settings">
+                                <i class="fa-solid fa-gear me-3 item-icon"></i>
+                                <span class="item-text">Paramètres</span>
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider my-2"></li>
+                        <li>
+                            <a class="dropdown-item user-dropdown-item text-danger logout-item" href="#logout">
+                                <i class="fa-solid fa-right-from-bracket me-3 item-icon"></i>
+                                <span class="item-text">Se déconnecter</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Test Status Display -->
+    <div class="container">
+        <div id="testStatus" class="test-status">
+            <h4><i class="fas fa-cog fa-spin"></i> Testing Dropdown Functionality...</h4>
+            <p>Please wait while we test the dropdown implementation.</p>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-check-circle text-success me-2"></i>Test Instructions</h5>
+                    </div>
+                    <div class="card-body">
+                        <ol>
+                            <li><strong>Click Test:</strong> Click on the user dropdown button in the top-right corner</li>
+                            <li><strong>Keyboard Test:</strong> Press Tab to focus on the button, then press Enter or Space</li>
+                            <li><strong>Arrow Keys:</strong> Use arrow keys to navigate menu items</li>
+                            <li><strong>Outside Click:</strong> Click anywhere else to close the dropdown</li>
+                            <li><strong>Escape Key:</strong> Press Escape to close the dropdown</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-info-circle text-info me-2"></i>Expected Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Dropdown opens smoothly</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Menu items are clickable</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Hover effects work</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Arrow rotates when open</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Closes when clicking outside</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Keyboard navigation works</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    
+    <!-- Bulletproof Dropdown JavaScript -->
+    <script>
+        // Test results tracking
+        const testResults = {
+            bootstrapLoaded: false,
+            dropdownInitialized: false,
+            clickTest: false,
+            keyboardTest: false,
+            outsideClickTest: false
+        };
+        
+        // Initialize dropdown test
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                testDropdownFunctionality();
+            }, 100);
+        });
+        
+        function testDropdownFunctionality() {
+            const dropdownBtn = document.getElementById('userDropdownBtn');
+            const dropdownMenu = document.querySelector('.user-dropdown-menu');
+            const statusEl = document.getElementById('testStatus');
+            
+            // Test 1: Check if elements exist
+            if (!dropdownBtn || !dropdownMenu) {
+                updateTestStatus('error', 'Dropdown elements not found!');
+                return;
+            }
+            
+            // Test 2: Check if Bootstrap is loaded
+            testResults.bootstrapLoaded = typeof bootstrap !== 'undefined' && bootstrap.Dropdown;
+            
+            if (testResults.bootstrapLoaded) {
+                // Initialize Bootstrap dropdown
+                try {
+                    const dropdownInstance = new bootstrap.Dropdown(dropdownBtn, {
+                        boundary: 'viewport',
+                        display: 'dynamic'
+                    });
+                    testResults.dropdownInitialized = true;
+                } catch (error) {
+                    console.warn('Bootstrap dropdown initialization failed:', error);
+                    initializeFallbackDropdown();
+                }
+            } else {
+                initializeFallbackDropdown();
+            }
+            
+            // Add event listeners for testing
+            dropdownBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                testResults.clickTest = true;
+                updateTestResults();
+            });
+            
+            // Test keyboard functionality
+            dropdownBtn.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    testResults.keyboardTest = true;
+                    updateTestResults();
+                }
+            });
+            
+            // Test outside click
+            document.addEventListener('click', function(e) {
+                if (!dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                    if (dropdownMenu.classList.contains('show')) {
+                        testResults.outsideClickTest = true;
+                        updateTestResults();
+                    }
+                }
+            });
+            
+            // Initial status update
+            updateTestResults();
+        }
+        
+        function initializeFallbackDropdown() {
+            const dropdownBtn = document.getElementById('userDropdownBtn');
+            const dropdownMenu = document.querySelector('.user-dropdown-menu');
+            
+            dropdownBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const isOpen = dropdownMenu.classList.contains('show');
+                if (isOpen) {
+                    dropdownMenu.classList.remove('show');
+                    dropdownBtn.classList.remove('show');
+                    dropdownBtn.setAttribute('aria-expanded', 'false');
+                } else {
+                    dropdownMenu.classList.add('show');
+                    dropdownBtn.classList.add('show');
+                    dropdownBtn.setAttribute('aria-expanded', 'true');
+                }
+            });
+            
+            // Add fallback CSS
+            const style = document.createElement('style');
+            style.textContent = `
+                .user-dropdown-menu.show {
+                    display: block !important;
+                    position: absolute !important;
+                    top: 100% !important;
+                    right: 0 !important;
+                    z-index: 1050 !important;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            testResults.dropdownInitialized = true;
+        }
+        
+        function updateTestResults() {
+            const statusEl = document.getElementById('testStatus');
+            const allPassed = Object.values(testResults).every(result => result === true);
+            
+            let statusHTML = '<h4>';
+            if (allPassed) {
+                statusHTML += '<i class="fas fa-check-circle text-success"></i> All Tests Passed!';
+                statusEl.className = 'test-status test-success';
+            } else {
+                statusHTML += '<i class="fas fa-cog fa-spin text-primary"></i> Testing in Progress...';
+                statusEl.className = 'test-status';
+            }
+            statusHTML += '</h4>';
+            
+            statusHTML += '<div class="row mt-3">';
+            statusHTML += '<div class="col-md-6">';
+            statusHTML += '<h6>Technical Tests:</h6>';
+            statusHTML += `<p><i class="fas fa-${testResults.bootstrapLoaded ? 'check text-success' : 'times text-danger'}"></i> Bootstrap Loaded: ${testResults.bootstrapLoaded ? 'Yes' : 'No'}</p>`;
+            statusHTML += `<p><i class="fas fa-${testResults.dropdownInitialized ? 'check text-success' : 'times text-danger'}"></i> Dropdown Initialized: ${testResults.dropdownInitialized ? 'Yes' : 'No'}</p>`;
+            statusHTML += '</div>';
+            statusHTML += '<div class="col-md-6">';
+            statusHTML += '<h6>User Interaction Tests:</h6>';
+            statusHTML += `<p><i class="fas fa-${testResults.clickTest ? 'check text-success' : 'clock text-warning'}"></i> Click Test: ${testResults.clickTest ? 'Passed' : 'Pending'}</p>`;
+            statusHTML += `<p><i class="fas fa-${testResults.keyboardTest ? 'check text-success' : 'clock text-warning'}"></i> Keyboard Test: ${testResults.keyboardTest ? 'Passed' : 'Pending'}</p>`;
+            statusHTML += `<p><i class="fas fa-${testResults.outsideClickTest ? 'check text-success' : 'clock text-warning'}"></i> Outside Click: ${testResults.outsideClickTest ? 'Passed' : 'Pending'}</p>`;
+            statusHTML += '</div>';
+            statusHTML += '</div>';
+            
+            statusEl.innerHTML = statusHTML;
+        }
+        
+        function updateTestStatus(type, message) {
+            const statusEl = document.getElementById('testStatus');
+            statusEl.className = `test-status test-${type}`;
+            statusEl.innerHTML = `<h4><i class="fas fa-${type === 'error' ? 'exclamation-triangle' : 'check-circle'}"></i> ${message}</h4>`;
+        }
+    </script>
+</body>
+</html>
