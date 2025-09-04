@@ -183,16 +183,17 @@ require_once '../includes/header.php';
 }
 
 .calendar-controls {
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
-    padding: 2rem;
-    margin-bottom: 2rem;
-    border: 1px solid #e9ecef;
+    background-color: #fff;
+    border: 1px solid var(--julia-border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    padding: 24px;
+    margin-bottom: 32px;
+    transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
+    gap: 32px;
     flex-wrap: wrap;
 }
 
@@ -267,12 +268,13 @@ require_once '../includes/header.php';
 }
 
 .calendar-container {
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    background-color: #fff;
+    border: 1px solid var(--julia-border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
     overflow: hidden;
-    border: 1px solid #e9ecef;
-    margin-bottom: 2rem;
+    margin-bottom: 32px;
+    transition: all 0.3s ease;
 }
 
 .calendar-grid {
@@ -355,21 +357,20 @@ require_once '../includes/header.php';
 }
 
 .session-item {
-    background: white;
-    border: 2px solid #e9ecef;
+    background-color: #fff;
+    border: 1px solid var(--julia-border-color);
     border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
     padding: 0.6rem;
-    margin-bottom: 0.3rem;
+    margin-bottom: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
     position: relative;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .session-item:hover {
-    border-color: var(--teacher-primary);
-    box-shadow: 0 4px 15px rgba(44, 90, 160, 0.2);
-    transform: translateY(-1px);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
 }
 
 .session-item.session-premium {

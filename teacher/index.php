@@ -122,19 +122,19 @@ require_once '../includes/header.php';
 }
 
 .stats-card {
-    background: white;
-    border-radius: 15px;
-    border: none;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    background-color: #fff;
+    border: 1px solid var(--julia-border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
     transition: all 0.3s ease;
     overflow: hidden;
     position: relative;
-    margin-bottom: 1.5rem;
+    margin-bottom: 24px;
 }
 
 .stats-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
 }
 
 .stats-card::before {
@@ -148,7 +148,7 @@ require_once '../includes/header.php';
 }
 
 .stats-card .card-body {
-    padding: 2rem;
+    padding: 24px;
 }
 
 .stats-icon {
@@ -175,15 +175,18 @@ require_once '../includes/header.php';
 }
 
 .quick-actions .card {
-    border: 1px solid #e9ecef;
+    background-color: #fff;
+    border: 1px solid var(--julia-border-color);
     border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
     transition: all 0.3s ease;
     height: 100%;
+    margin-bottom: 24px;
 }
 
 .quick-actions .card:hover {
-    border-color: var(--teacher-primary);
-    box-shadow: 0 5px 20px rgba(44, 90, 160, 0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
 }
 
 .btn-action {
@@ -230,23 +233,24 @@ require_once '../includes/header.php';
 }
 
 .activity-card {
-    background: white;
-    border: 1px solid #e9ecef;
+    background-color: #fff;
+    border: 1px solid var(--julia-border-color);
     border-radius: 12px;
-    margin-bottom: 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    margin-bottom: 24px;
     transition: all 0.3s ease;
 }
 
 .activity-card:hover {
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-    border-color: var(--teacher-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
 }
 
 .activity-header {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background-color: var(--julia-background-grey);
+    border-bottom: 1px solid var(--julia-border-color);
     border-radius: 12px 12px 0 0;
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid #dee2e6;
+    padding: 16px 24px;
 }
 
 .activity-title {
@@ -341,7 +345,7 @@ require_once '../includes/header.php';
 
 @media (max-width: 768px) {
     .stats-card .card-body {
-        padding: 1.5rem;
+        padding: 16px;
     }
     
     .stats-number {

@@ -261,15 +261,21 @@ $form_data = [
     <meta name="author" content="Julia Center">
     <title>Candidature Enseignant - Julia Center</title>
     
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
     
+    <!-- Julia Academy Design System -->
+    <link href="assets/css/custom.css" rel="stylesheet">
+    
     <style>
         body {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, var(--julia-navy) 0%, #2c5aa0 100%);
             min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: var(--bs-body-font-family);
         }
         
         .application-container {
@@ -283,15 +289,15 @@ $form_data = [
         .application-card {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
             overflow: hidden;
             max-width: 800px;
             width: 100%;
         }
         
         .card-header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, var(--julia-navy) 0%, #2c5aa0 100%);
             color: white;
             text-align: center;
             padding: 40px 30px;
@@ -315,6 +321,13 @@ $form_data = [
             font-weight: 700;
             position: relative;
             z-index: 1;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .card-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: white;
         }
         
         .card-header p {
@@ -330,14 +343,15 @@ $form_data = [
         }
         
         .section-title {
-            color: #1e3c72;
+            color: var(--julia-navy);
             font-size: 1.4rem;
             font-weight: 600;
             margin: 30px 0 20px 0;
             padding-bottom: 10px;
-            border-bottom: 2px solid #ffd700;
+            border-bottom: 2px solid var(--julia-gold);
             display: flex;
             align-items: center;
+            font-family: 'Playfair Display', serif;
         }
         
         .section-title:first-child {
@@ -346,7 +360,7 @@ $form_data = [
         
         .section-title i {
             margin-right: 12px;
-            color: #ffd700;
+            color: var(--julia-gold);
         }
         
         .form-floating {
@@ -355,8 +369,8 @@ $form_data = [
         
         .form-floating .form-control,
         .form-floating .form-select {
-            border: 2px solid #e9ecef;
-            border-radius: 12px;
+            border: 1px solid var(--julia-border-color);
+            border-radius: 8px;
             padding: 20px;
             font-size: 16px;
             transition: all 0.3s ease;
@@ -370,22 +384,22 @@ $form_data = [
         
         .form-floating .form-control:focus,
         .form-floating .form-select:focus {
-            border-color: #1e3c72;
-            box-shadow: 0 0 0 0.2rem rgba(30, 60, 114, 0.25);
+            border-color: var(--julia-gold);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
         }
         
         .form-floating label {
             padding: 20px;
-            color: #6c757d;
-            font-weight: 500;
+            color: var(--julia-navy);
+            font-weight: 600;
         }
         
         .subjects-section {
-            background: #f8f9fa;
-            border-radius: 15px;
+            background: var(--julia-background-grey);
+            border-radius: 8px;
             padding: 30px;
             margin: 25px 0;
-            border-left: 4px solid #1e3c72;
+            border-left: 4px solid var(--julia-navy);
         }
         
         .grade-group {
@@ -393,15 +407,15 @@ $form_data = [
         }
         
         .grade-title {
-            color: #1e3c72;
+            color: white;
             font-weight: 600;
             font-size: 1.1rem;
             margin-bottom: 15px;
             padding: 10px 15px;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--julia-navy) 0%, #2c5aa0 100%);
             border-radius: 8px;
             display: inline-block;
+            font-family: 'Playfair Display', serif;
         }
         
         .subject-checkbox {
@@ -414,38 +428,38 @@ $form_data = [
             padding: 12px 15px;
             background: white;
             border-radius: 8px;
-            border: 1px solid #e9ecef;
+            border: 1px solid var(--julia-border-color);
             transition: all 0.3s ease;
         }
         
         .form-check:hover {
-            background: #f8f9fa;
-            border-color: #1e3c72;
+            background: var(--julia-background-grey);
+            border-color: var(--julia-navy);
         }
         
         .form-check-input:checked {
-            background-color: #1e3c72;
-            border-color: #1e3c72;
+            background-color: var(--julia-navy);
+            border-color: var(--julia-navy);
         }
         
         .form-check-input:focus {
-            box-shadow: 0 0 0 0.2rem rgba(30, 60, 114, 0.25);
+            box-shadow: 0 0 0 0.2rem rgba(26, 43, 72, 0.25);
         }
         
         .form-check-label {
-            color: #495057;
+            color: var(--julia-text-dark);
             font-weight: 500;
             margin-left: 10px;
         }
         
         .btn-apply {
-            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            background-color: var(--julia-gold);
             border: none;
-            border-radius: 12px;
+            border-radius: 8px;
             padding: 20px 40px;
             font-size: 18px;
             font-weight: 600;
-            color: #1e3c72;
+            color: var(--julia-navy);
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: all 0.3s ease;
@@ -454,26 +468,28 @@ $form_data = [
         }
         
         .btn-apply:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
-            color: #1e3c72;
+            background-color: var(--julia-gold-hover);
+            color: var(--julia-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
         }
         
         .login-link {
             text-align: center;
             margin-top: 30px;
             padding-top: 20px;
-            border-top: 1px solid #e9ecef;
+            border-top: 1px solid var(--julia-border-color);
             color: #6c757d;
         }
         
         .login-link a {
-            color: #1e3c72;
+            color: var(--julia-navy);
             text-decoration: none;
             font-weight: 600;
         }
         
         .login-link a:hover {
+            color: var(--julia-gold);
             text-decoration: underline;
         }
         
@@ -486,23 +502,24 @@ $form_data = [
         
         .requirements-box {
             background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
-            border-radius: 12px;
+            border-radius: 8px;
             padding: 25px;
             margin: 25px 0;
-            border-left: 4px solid #1e3c72;
+            border-left: 4px solid var(--julia-navy);
         }
         
         .requirements-box h6 {
-            color: #1e3c72;
+            color: var(--julia-navy);
             margin-bottom: 15px;
             font-weight: 600;
             font-size: 1.1rem;
+            font-family: 'Playfair Display', serif;
         }
         
         .requirements-box ul {
             margin: 0;
             padding-left: 20px;
-            color: #495057;
+            color: var(--julia-text-dark);
         }
         
         .requirements-box li {
@@ -511,33 +528,34 @@ $form_data = [
         }
         
         .password-requirements {
-            background: #f8f9fa;
+            background: var(--julia-background-grey);
+            border: 1px solid var(--julia-border-color);
             border-radius: 8px;
-            padding: 15px;
-            margin-top: 10px;
-            border-left: 4px solid #1e3c72;
+            padding: 16px;
+            margin: 16px 0;
         }
         
         .password-requirements h6 {
-            color: #1e3c72;
+            color: var(--julia-navy);
             margin-bottom: 10px;
             font-weight: 600;
+            font-family: 'Playfair Display', serif;
         }
         
         .password-requirements ul {
             margin: 0;
             padding-left: 20px;
-            color: #6c757d;
+            color: var(--julia-text-dark);
         }
         
         .password-requirements li {
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
         
         @media (max-width: 768px) {
             .application-card {
                 margin: 20px 10px;
-                border-radius: 15px;
+                border-radius: 8px;
             }
             
             .card-header h1 {

@@ -152,15 +152,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="author" content="Julia Center">
     <title>Inscription - Julia Center</title>
     
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
     <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
     
+    <!-- Julia Academy Design System -->
+    <link rel="stylesheet" href="assets/css/custom.css">
+    
     <style>
         body {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, var(--julia-navy) 0%, #2c5aa0 100%);
             min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         .registration-container {
@@ -174,7 +181,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .registration-card {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            border-radius: 20px;
+            border-radius: 12px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
             overflow: hidden;
             max-width: 500px;
@@ -182,22 +189,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         
         .card-header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, var(--julia-navy) 0%, #2c5aa0 100%);
             color: white;
             text-align: center;
             padding: 30px 20px;
             position: relative;
-        }
-        
-        .card-header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-            opacity: 0.3;
         }
         
         .card-header h1 {
@@ -206,6 +202,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             font-weight: 700;
             position: relative;
             z-index: 1;
+            color: var(--julia-gold);
+        }
+        
+        .card-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            margin: 10px 0;
         }
         
         .card-header p {
@@ -224,32 +227,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             margin-bottom: 20px;
         }
         
-        .form-floating .form-control {
-            border: 2px solid #e9ecef;
-            border-radius: 12px;
-            padding: 15px 20px;
+        .form-floating .form-control,
+        .form-floating .form-select {
+            border: 2px solid var(--julia-border-color);
+            border-radius: 8px;
+            padding: 16px;
             font-size: 16px;
             transition: all 0.3s ease;
         }
         
-        .form-floating .form-control:focus {
-            border-color: #1e3c72;
-            box-shadow: 0 0 0 0.2rem rgba(30, 60, 114, 0.25);
+        .form-floating .form-control:focus,
+        .form-floating .form-select:focus {
+            border-color: var(--julia-gold);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
         }
         
         .form-floating label {
-            padding: 15px 20px;
-            color: #6c757d;
+            padding: 16px;
+            color: var(--julia-navy);
+            font-weight: 600;
         }
         
         .btn-register {
-            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            background-color: var(--julia-gold);
             border: none;
-            border-radius: 12px;
-            padding: 15px 30px;
+            border-radius: 8px;
+            padding: 12px 24px;
             font-size: 18px;
             font-weight: 600;
-            color: #1e3c72;
+            color: var(--julia-navy);
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: all 0.3s ease;
@@ -258,9 +264,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         
         .btn-register:hover {
+            background-color: var(--julia-gold-hover);
+            color: var(--julia-navy);
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
-            color: #1e3c72;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
         }
         
         .login-link {
@@ -270,49 +277,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         
         .login-link a {
-            color: #1e3c72;
+            color: var(--julia-navy);
             text-decoration: none;
             font-weight: 600;
         }
         
         .login-link a:hover {
+            color: var(--julia-gold);
             text-decoration: underline;
-        }
-        
-        .form-text {
-            color: #6c757d;
-            font-size: 0.875rem;
-            margin-top: 5px;
-        }
-        
-        .password-requirements {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 15px;
-            margin-top: 10px;
-            border-left: 4px solid #1e3c72;
-        }
-        
-        .password-requirements h6 {
-            color: #1e3c72;
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-        
-        .password-requirements ul {
-            margin: 0;
-            padding-left: 20px;
-            color: #6c757d;
-        }
-        
-        .password-requirements li {
-            margin-bottom: 5px;
         }
         
         @media (max-width: 576px) {
             .registration-card {
                 margin: 10px;
-                border-radius: 15px;
+                border-radius: 12px;
             }
             
             .card-header h1 {

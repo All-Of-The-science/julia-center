@@ -198,8 +198,8 @@ require_once 'includes/header.php';
                     </div>
                 </div>
                 
-                <div class="card border-0 shadow">
-                    <div class="card-body text-center py-5">
+                <div class="card border-0">
+                    <div class="card-body text-center py-5" style="background-color: #fff; border: 1px solid var(--julia-border-color); border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07); padding: 24px;">
                         <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
                         <h4 class="text-muted">Module non spécifié</h4>
                         <p class="text-muted">Veuillez sélectionner un module pour voir les leçons.</p>
@@ -637,10 +637,12 @@ require_once 'includes/header.php';
 
 .video-player-section {
     flex: 70%;
-    background: white;
+    background-color: #fff;
+    border: 1px solid var(--julia-border-color);
     border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
 }
 
 .video-container {
@@ -672,7 +674,7 @@ require_once 'includes/header.php';
 }
 
 .video-info {
-    padding: 20px;
+    padding: 24px;
 }
 
 .video-title {
@@ -702,9 +704,11 @@ require_once 'includes/header.php';
 /* Session List Section */
 .session-list-section {
     flex: 30%;
-    background: white;
+    background-color: #fff;
+    border: 1px solid var(--julia-border-color);
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    transition: all 0.3s ease;
     max-height: calc(100vh - 150px);
     overflow: hidden;
     display: flex;
@@ -712,9 +716,9 @@ require_once 'includes/header.php';
 }
 
 .session-list-header {
-    padding: 20px;
-    border-bottom: 1px solid #e3e3e3;
-    background: #f8f9fa;
+    padding: 24px;
+    border-bottom: 1px solid var(--julia-border-color);
+    background-color: var(--julia-background-grey);
     flex-shrink: 0;
 }
 
@@ -727,7 +731,7 @@ require_once 'includes/header.php';
 .session-list {
     flex: 1;
     overflow-y: auto;
-    padding: 10px;
+    padding: 16px;
 }
 
 .session-item {

@@ -124,44 +124,46 @@ require_once 'includes/header.php';
     }
 
     .subject-card {
-        background-color: #ffffff;
-        border: 1px solid #e0e0e0;
-        border-radius: 0.75rem;
-        transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+        background-color: #fff;
+        border: 1px solid var(--julia-border-color);
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+        transition: all 0.3s ease;
         overflow: hidden;
         height: 100%;
         position: relative;
+        margin-bottom: 24px;
     }
 
     .subject-card:hover:not(.locked-card) {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        transform: translateY(-4px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
     }
 
     .subject-card.locked-card {
+        opacity: 0.6;
         position: relative;
         overflow: hidden;
     }
 
     .subject-card.locked-card::before {
-        content: '';
+        content: '\f023';
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(2px);
-        z-index: 1;
-    }
-
-    .subject-card.locked-card .card-body {
-        filter: blur(0.5px);
-        opacity: 0.7;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 3rem;
+        color: var(--julia-navy);
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 50%;
+        z-index: 2;
     }
 
     .subject-card .card-body {
-        padding: 1.5rem;
+        padding: 24px;
         display: flex;
         flex-direction: column;
         height: 100%;
@@ -171,9 +173,9 @@ require_once 'includes/header.php';
     .subject-card .card-title {
         font-family: 'Playfair Display', serif;
         font-size: 1.4rem;
-        color: var(--jc-deep-navy);
+        color: var(--julia-navy);
         margin-bottom: 0.75rem;
-        font-weight: 600;
+        font-weight: 700;
     }
 
     .subject-card .card-text {

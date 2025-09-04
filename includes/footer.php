@@ -1,25 +1,4 @@
-<footer class="text-white pt-5 pb-4 mt-auto" style="background: linear-gradient(135deg, var(--jc-deep-navy) 0%, #2c5aa0 100%);">
-    <style>
-        footer {
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
-        }
-        footer h6 {
-            color: var(--jc-gold);
-            font-family: 'Playfair Display', serif;
-        }
-        footer a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        footer a:hover {
-            color: var(--jc-gold);
-            text-decoration: none;
-        }
-        footer .text-white-50 {
-            color: rgba(255, 255, 255, 0.7) !important;
-        }
-    </style>
+<footer class="text-white pt-5 pb-4 mt-auto">
     <div class="container text-center text-md-start">
         <div class="row">
             <div class="col-md-4 col-lg-4 col-xl-4 mx-auto mb-4">

@@ -127,7 +127,7 @@ E-learning platform for Tunisian students following the national school curricul
   - Live sessions
   - Profile & settings
 
-#design requirements
+# design requirements
 -The website is fully responsive
 -Style: Elegant, professional,modern, premium (reflecting excellence).
 -Colors: Deep navy (primary), gold (accents), white/ivory (text/backgrounds).

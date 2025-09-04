@@ -163,6 +163,11 @@ if ($user_logged_in && $user_id && function_exists('getUnreadNotificationCount')
     <meta property="og:title" content="<?php echo htmlspecialchars($site_title); ?>">
     <meta property="og:description" content="Plateforme d'apprentissage en ligne pour les étudiants tunisiens">
     
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
     <!-- Bootstrap 5 CSS from CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     
@@ -172,193 +177,13 @@ if ($user_logged_in && $user_id && function_exists('getUnreadNotificationCount')
     <!-- Custom CSS -->
     <link rel="stylesheet" href="<?php echo $root_path; ?>assets/css/mobile-responsive.css">
     
-    <!-- Julia Center Brand Colors CSS Variables -->
-    <style>
-        :root {
-            --jc-deep-navy: #1e3a5f;
-            --jc-gold: #d4af37;
-            --jc-ivory: #f8f8f6;
-            --jc-charcoal: #2c3e50;
-            --jc-light-gray: #ecf0f1;
-            --jc-success: #27ae60;
-            --jc-warning: #f39c12;
-            --jc-danger: #e74c3c;
-            --jc-info: #3498db;
-        }
-        
-        /* Custom navigation styles */
-        .navbar-brand {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            color: var(--jc-gold) !important;
-        }
-        
-        .nav-link {
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-        
-        .nav-link.active {
-            color: var(--jc-gold) !important;
-            background-color: rgba(212, 175, 55, 0.1);
-            border-radius: 6px;
-        }
-        
-        .btn-outline-light.active {
-            background-color: var(--jc-gold);
-            border-color: var(--jc-gold);
-            color: var(--jc-deep-navy);
-        }
-        
-        /* Premium status styling */
-        .premium-badge {
-            background: linear-gradient(135deg, var(--jc-gold), #b8941f);
-            color: white;
-            font-size: 0.75rem;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-weight: 600;
-        }
-        
-        /* Notification badge */
-        .notification-badge {
-            background-color: var(--jc-danger);
-            color: white;
-            border-radius: 50%;
-            padding: 2px 6px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            min-width: 18px;
-            text-align: center;
-            position: absolute;
-            top: -2px;
-            right: -2px;
-            border: 2px solid white;
-        }
-        
-        /* User Dropdown Styling - Perfect Implementation */
-        .nav-item.dropdown {
-            position: relative;
-        }
-        
-        .dropdown-menu {
-            position: absolute !important;
-            top: 100% !important;
-            right: 0 !important;
-            left: auto !important;
-            z-index: 1050 !important;
-            display: none !important;
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-            padding: 0.75rem 0;
-            min-width: 220px;
-            margin-top: 0.5rem;
-            background-color: white;
-            opacity: 0;
-            transform: translateY(-10px);
-            transition: all 0.3s ease;
-        }
-        
-        .dropdown-menu.show {
-            display: block !important;
-            opacity: 1 !important;
-            transform: translateY(0) !important;
-        }
-        
-        .dropdown-item {
-            padding: 0.65rem 1.25rem;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            color: #495057;
-            font-weight: 500;
-            text-decoration: none;
-            border: none;
-            background: none;
-            width: 100%;
-        }
-        
-        .dropdown-item:hover, 
-        .dropdown-item:focus {
-            background-color: #f8f9fa;
-            color: var(--jc-deep-navy);
-            text-decoration: none;
-        }
-        
-        .dropdown-item i {
-            width: 20px;
-            text-align: center;
-            color: #6c757d;
-            margin-right: 0.5rem;
-        }
-        
-        .dropdown-item:hover i {
-            color: var(--jc-deep-navy);
-        }
-        
-        .dropdown-item.text-danger:hover {
-            background-color: rgba(220, 53, 69, 0.1);
-            color: #dc3545;
-        }
-        
-        .dropdown-item.text-danger:hover i {
-            color: #dc3545;
-        }
-        
-        .nav-link.dropdown-toggle {
-            color: rgba(255, 255, 255, 0.9);
-            transition: all 0.3s ease;
-            text-decoration: none;
-            cursor: pointer;
-        }
-        
-        .nav-link.dropdown-toggle:hover,
-        .nav-link.dropdown-toggle:focus,
-        .nav-link.dropdown-toggle.show {
-            color: white;
-            text-decoration: none;
-        }
-        
-        .nav-link.dropdown-toggle i.fas.fa-user-circle {
-            color: var(--jc-gold);
-            font-size: 1.2rem;
-        }
-        
-        .nav-link.dropdown-toggle i.fas.fa-chevron-down {
-            font-size: 0.8rem;
-            transition: transform 0.3s ease;
-        }
-        
-        .dropdown-divider {
-            margin: 0.5rem 0;
-            border-top: 1px solid #e9ecef;
-        }
-        
-        /* Responsive adjustments */
-        @media (max-width: 991px) {
-            .navbar-collapse {
-                background-color: rgba(30, 58, 95, 0.95);
-                margin-top: 10px;
-                border-radius: 8px;
-                padding: 15px;
-            }
-            
-            .dropdown-menu {
-                position: static !important;
-                transform: none !important;
-                box-shadow: none;
-                border: 1px solid rgba(255, 255, 255, 0.2);
-                background: rgba(255, 255, 255, 0.95);
-                margin: 0.5rem 0;
-            }
-        }
-    </style>
+    <!-- Julia Academy Design System -->
+    <link rel="stylesheet" href="<?php echo $root_path; ?>assets/css/custom.css">
 </head>
 
 <body class="d-flex flex-column min-vh-100">
     <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, var(--jc-deep-navy) 0%, #2c5aa0 100%);">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container-fluid">
             <!-- Brand Logo -->
             <a class="navbar-brand d-flex align-items-center" href="<?php echo $user_logged_in ? $dashboard_href : $root_path . 'index.php'; ?>">

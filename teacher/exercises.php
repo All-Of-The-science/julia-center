@@ -185,23 +185,24 @@ require_once '../includes/header.php';
     }
     
     .exercise-card {
+        background-color: #fff;
+        border: 1px solid var(--julia-border-color);
         border-radius: 12px;
-        border: none;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
         transition: all 0.3s ease;
-        margin-bottom: 1.5rem;
+        margin-bottom: 24px;
     }
     
     .exercise-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        transform: translateY(-4px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
     }
     
     .exercise-header {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background-color: var(--julia-background-grey);
+        border-bottom: 1px solid var(--julia-border-color);
         border-radius: 12px 12px 0 0;
-        padding: 1.25rem;
-        border-bottom: 1px solid #dee2e6;
+        padding: 24px;
     }
     
     .stats-mini {
@@ -219,11 +220,11 @@ require_once '../includes/header.php';
     .stats-completed { background: linear-gradient(135deg, #f3e5f5 0%, #ce93d8 100%); color: #7b1fa2; }
     
     .filter-card {
-        background: white;
+        background-color: #fff;
+        border: 1px solid var(--julia-border-color);
         border-radius: 12px;
-        border: none;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        margin-bottom: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+        margin-bottom: 32px;
     }
     
     .btn-action {
@@ -268,10 +269,12 @@ require_once '../includes/header.php';
     }
     
     .quick-stats {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background-color: var(--julia-background-grey);
+        border: 1px solid var(--julia-border-color);
         border-radius: 12px;
-        padding: 1rem;
-        margin-bottom: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+        padding: 24px;
+        margin-bottom: 32px;
     }
     
     .stat-item {
